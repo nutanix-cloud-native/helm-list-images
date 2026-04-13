@@ -89,6 +89,7 @@ Examples:
   helm list-images prometheus-standalone --from-release --registry quay.io
   helm list-images prometheus-standalone --from-release --registry quay.io --unique
   helm list-images prometheus-standalone --from-release --registry quay.io --yaml
+  helm list-images oci://ghcr.io/prometheus-community/charts/prometheus --chart-version 29.2.1
 
 Flags:
      --chart-version string            specify a version constraint for the chart version to use. This constraint can be a specific tag (e.g. 1.1.1) or it may reference a valid range (e.g. ^2.0.0). If this is not specified, the latest versionis used

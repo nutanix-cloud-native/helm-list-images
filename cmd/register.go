@@ -1,6 +1,7 @@
 package cmd
 
 import (
+	"fmt"
 	"io"
 	"log"
 	"os"
@@ -10,6 +11,7 @@ import (
 
 	"github.com/d2iq-labs/helm-list-images/pkg"
 	imgErrors "github.com/d2iq-labs/helm-list-images/pkg/errors"
+	"helm.sh/helm/v3/pkg/registry"
 )
 
 func GetRootCommand() *cobra.Command {
@@ -24,12 +26,17 @@ func GetRootCommand() *cobra.Command {
   helm list-images prometheus --repository-url https://prometheus-community.github.io/helm-charts
   helm list-images prometheus-standalone --from-release --registry quay.io
   helm list-images prometheus-standalone --from-release --registry quay.io --unique
-  helm list-images prometheus-standalone --from-release --registry quay.io --yaml`,
+  helm list-images prometheus-standalone --from-release --registry quay.io --yaml
+  helm list-images oci://ghcr.io/prometheus-community/charts/prometheus --chart-version 29.2.1`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			verflag.PrintAndExitIfRequested()
 
 			if err := cobra.ExactArgs(1)(cmd, args); err != nil {
 				return err
+			}
+
+			if registry.IsOCI(args[0]) && images.RepoURL != "" {
+				return fmt.Errorf("--repo cannot be used with an OCI chart reference (%s)", args[0])
 			}
 
 			log.SetOutput(io.Discard)
