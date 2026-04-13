@@ -26,6 +26,7 @@ import (
 	"helm.sh/helm/v3/pkg/cli/values"
 	"helm.sh/helm/v3/pkg/getter"
 	"helm.sh/helm/v3/pkg/postrender"
+	"helm.sh/helm/v3/pkg/registry"
 	"helm.sh/helm/v3/pkg/release"
 
 	imgErrors "github.com/d2iq-labs/helm-list-images/pkg/errors"
@@ -343,6 +344,19 @@ func (image *Images) getChartTemplate() ([]byte, error) {
 		}
 	case filepath.IsAbs(image.chart):
 		return nil, fmt.Errorf("specified chart path does not exist: %w", err)
+	case registry.IsOCI(image.chart):
+		pull := action.NewPullWithOpts(action.WithConfig(actionConfig))
+		pull.Settings = settings
+		pull.Untar = true
+		pull.DestDir = tmpDir
+		pull.Version = image.ChartVersionConstraint
+
+		out, err := pull.Run(image.chart)
+		if err != nil {
+			return nil, fmt.Errorf("failed to pull OCI chart: %w (output: %s)", err, out)
+		}
+
+		actualChartDir = filepath.Join(tmpDir, filepath.Base(image.chart))
 	default:
 		pull := action.NewPullWithOpts(action.WithConfig(actionConfig))
 		pull.Settings = settings
