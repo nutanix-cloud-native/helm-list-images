@@ -85,7 +85,7 @@ Usage:
 
 Examples:
   helm list-images prometheus-standalone path/to/chart/prometheus-standalone -f ~/path/to/override-config.yaml
-  helm list-images prometheus --repository-url https://prometheus-community.github.io/helm-charts
+  helm list-images prometheus --rep https://prometheus-community.github.io/helm-charts
   helm list-images prometheus-standalone --from-release --registry quay.io
   helm list-images prometheus-standalone --from-release --registry quay.io --unique
   helm list-images prometheus-standalone --from-release --registry quay.io --yaml
