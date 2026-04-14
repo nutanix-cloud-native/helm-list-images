@@ -6,7 +6,7 @@ repos:
   rev: v1.0.0-rc.1
   hooks:
   - id: go-mod-tidy
-    stages: [commit]
+    stages: [pre-commit]
 - repo: local
   hooks:
   - id: golangci-lint
@@ -19,29 +19,29 @@ repos:
   rev: v4.6.0
   hooks:
   - id: trailing-whitespace
-    stages: [commit]
+    stages: [pre-commit]
   - id: check-yaml
     args: ["-m", "--unsafe"]
-    stages: [commit]
+    stages: [pre-commit]
     exclude: ^example/chart/
   - id: mixed-line-ending
     args: ["-f", "lf"]
     exclude: \.bat$
-    stages: [commit]
+    stages: [pre-commit]
   - id: no-commit-to-branch
-    stages: [commit]
+    stages: [pre-commit]
   - id: check-added-large-files
-    stages: [commit]
+    stages: [pre-commit]
   - id: check-case-conflict
-    stages: [commit]
+    stages: [pre-commit]
   - id: check-merge-conflict
-    stages: [commit]
+    stages: [pre-commit]
   - id: check-executables-have-shebangs
-    stages: [commit]
+    stages: [pre-commit]
   - id: check-symlinks
-    stages: [commit]
+    stages: [pre-commit]
   - id: end-of-file-fixer
-    stages: [commit]
+    stages: [pre-commit]
     exclude: ^docs/doc/
 - repo: https://github.com/jorisroovers/gitlint
   rev: v0.19.1
@@ -52,13 +52,13 @@ repos:
   rev: 3.0.0
   hooks:
   - id: shfmt
-    stages: [commit]
+    stages: [pre-commit]
     args: ["-s", "-i", "2"]
   - id: script-must-have-extension
-    stages: [commit]
+    stages: [pre-commit]
 - repo: https://github.com/shellcheck-py/shellcheck-py
   rev: v0.10.0.1
   hooks:
   - id: shellcheck
-    stages: [commit]
+    stages: [pre-commit]
     args: ["-e", "SC2211"]
