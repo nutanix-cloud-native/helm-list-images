@@ -3,7 +3,7 @@
 
 repos:
 - repo: https://github.com/tekwizely/pre-commit-golang
-  rev: v1.0.0-rc.1
+  rev: v1.0.0-rc.4
   hooks:
   - id: go-mod-tidy
     stages: [pre-commit]
@@ -16,7 +16,7 @@ repos:
     files: "(.*\\.go|go.mod|go.sum|go.mk)$"
     pass_filenames: false
 - repo: https://github.com/pre-commit/pre-commit-hooks
-  rev: v4.6.0
+  rev: v6.0.0
   hooks:
   - id: trailing-whitespace
     stages: [pre-commit]
@@ -56,9 +56,11 @@ repos:
     args: ["-s", "-i", "2"]
   - id: script-must-have-extension
     stages: [pre-commit]
+    exclude: ^\.envrc$
 - repo: https://github.com/shellcheck-py/shellcheck-py
-  rev: v0.10.0.1
+  rev: v0.11.0.1
   hooks:
   - id: shellcheck
     stages: [pre-commit]
     args: ["-e", "SC2211"]
+    exclude: ^\.envrc$
