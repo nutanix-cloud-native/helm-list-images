@@ -14,7 +14,7 @@ import (
 	"strings"
 
 	"github.com/google/go-containerregistry/pkg/name"
-	"github.com/mholt/archiver/v4"
+	"github.com/mholt/archives"
 	"github.com/otiai10/copy"
 	monitoringV1 "github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring/v1"
 	"github.com/sirupsen/logrus"
@@ -293,9 +293,9 @@ func (image *Images) getChartTemplate() ([]byte, error) {
 				return nil, fmt.Errorf("failed to copy chart to temporary directory: %w", err)
 			}
 		} else {
-			format := archiver.CompressedArchive{
-				Compression: archiver.Gz{},
-				Archival:    archiver.Tar{},
+			format := archives.CompressedArchive{
+				Compression: archives.Gz{},
+				Archival:    archives.Tar{},
 			}
 
 			chartYAMLPath := ""
@@ -305,7 +305,7 @@ func (image *Images) getChartTemplate() ([]byte, error) {
 				return nil, fmt.Errorf("failed to open chart file for reading: %w", err)
 			}
 			defer r.Close()
-			err = format.Extract(context.Background(), r, nil, func(ctx context.Context, f archiver.File) error {
+			err = format.Extract(context.Background(), r, func(ctx context.Context, f archives.FileInfo) error {
 				if f.IsDir() {
 					return nil
 				}
